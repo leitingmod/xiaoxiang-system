@@ -1,0 +1,52 @@
+buildscript {
+  repositories {
+    maven { url = 'https://maven.minecraftforge.net/' }
+    mavenCentral()
+  }
+  dependencies { classpath 'net.minecraftforge.gradle:ForgeGradle:6.0.36' }
+}
+
+plugins { id 'java' }
+
+apply plugin: 'net.minecraftforge.gradle'
+
+version = '0.4.1'
+group = 'com.leiting'
+base { archivesName = 'xiaoxiang_system' }
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+
+minecraft {
+  mappings channel: 'official', version: '1.20.1'
+}
+
+repositories { mavenCentral() }
+
+dependencies {
+  minecraft 'net.minecraftforge:forge:1.20.1-47.4.23'
+  compileOnly files('libs/core.jar')
+}
+
+tasks.withType(JavaCompile).configureEach {
+  options.encoding = 'UTF-8'
+}
+
+jar {
+  manifest {
+    attributes([
+      'Specification-Title'     : 'xiaoxiang_system',
+      'Specification-Vendor'    : '雷霆整合包作者',
+      'Specification-Version'   : '1',
+      'Implementation-Title'    : 'Xiaoxiang System',
+      'Implementation-Version'  : project.version,
+      'Implementation-Vendor'   : '雷霆整合包作者'
+    ])
+  }
+}
+
+processResources {
+  inputs.property 'version', project.version
+  filesMatching(['META-INF/mods.toml']) {
+    expand 'mod_version': project.version
+  }
+}
