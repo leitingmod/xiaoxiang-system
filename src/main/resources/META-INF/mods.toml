@@ -1,0 +1,33 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="xiaoxiang_system"
+version="${mod_version}"
+displayName="小翔的修仙世界 · 系统附属"
+authors="雷霆整合包作者"
+description='''
+系统商店：用系统点换物品，把草药卖给系统，提升境界。
+'''
+
+[[dependencies.xiaoxiang_system]]
+    modId="forge"
+    mandatory=true
+    versionRange="[47,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.xiaoxiang_system]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[1.20.1,1.21)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.xiaoxiang_system]]
+    modId="xiaoxiang_cultivation"
+    mandatory=true
+    versionRange="[0,)"
+    ordering="AFTER"
+    side="BOTH"
